@@ -1,0 +1,23 @@
+{% extends 'base.html' %} {% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/productos.css' %}" />
+{% endblock %} {% block titulo %}{{ producto.nombre }} - MiTienda{% endblock %}
+{% block contenido %}
+<section class="detalle-producto">
+  <div class="imagenes-producto">
+    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" />
+  </div>
+  <div class="info-producto">
+    <h2>{{ producto.nombre }}</h2>
+    <p class="precio">${{ producto.precio }}</p>
+    <p>{{ producto.descripcion }}</p>
+    <form action="{% url 'agregar_al_carrito' producto.id %}" method="post">
+      {% csrf_token %}
+      <label
+        >Cantidad:
+        <input type="number" name="cantidad" value="1" min="1" />
+      </label>
+      <button type="submit" class="btn">Agregar al Carrito</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

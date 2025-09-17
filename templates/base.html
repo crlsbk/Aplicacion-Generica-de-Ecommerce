@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block titulo %}Tienda E-Commerce{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/cabecera.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/pie.css' %}" />
+    {% block css_extra %}{% endblock %}
+  </head>
+  <body>
+    {% include 'parciales/cabecera.html' %}
+    <main>{% block contenido %}{% endblock %}</main>
+    {% include 'parciales/pie.html' %}
+  </body>
+</html>

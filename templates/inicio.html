@@ -1,0 +1,39 @@
+{% extends 'base.html' %} {% block titulo %}Inicio - MiTienda{% endblock %} {%
+block contenido %}
+<section class="hero">
+  <div class="banner-hero">
+    <h2>Bienvenido a MiTienda</h2>
+    <p>Los mejores productos al mejor precio.</p>
+    <a href="{% url 'lista_productos' %}" class="btn">Comprar ahora</a>
+  </div>
+</section>
+
+<section class="categorias">
+  <h3>Comprar por Categoría</h3>
+  <div class="grid-categorias">
+    {% for categoria in categorias %}
+    <div class="tarjeta-categoria">
+      <a href="{% url 'lista_productos' %}?categoria={{ categoria.id }}">
+        <img src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}" />
+        <h4>{{ categoria.nombre }}</h4>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="productos-destacados">
+  <h3>Productos Destacados</h3>
+  <div class="grid-productos">
+    {% for producto in productos_destacados %}
+    <div class="tarjeta-producto">
+      <a href="{% url 'detalle_producto' producto.id %}">
+        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" />
+        <h4>{{ producto.nombre }}</h4>
+        <p>${{ producto.precio }}</p>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

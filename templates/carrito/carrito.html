@@ -1,0 +1,38 @@
+{% extends 'base.html' %} {% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/carrito.css' %}" />
+{% endblock %} {% block titulo %}Tu Carrito - MiTienda{% endblock %} {% block
+contenido %}
+<section class="carrito">
+  <h2>Tu Carrito</h2>
+  {% if items_carrito %}
+  <table>
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Total</th>
+        <th>Eliminar</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items_carrito %}
+      <tr>
+        <td>{{ item.producto.nombre }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>${{ item.producto.precio }}</td>
+        <td>${{ item.total_precio }}</td>
+        <td>
+          <a href="{% url 'eliminar_carrito' item.id %}">X</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="total-carrito">Total: ${{ total_carrito }}</p>
+  <a href="{% url 'checkout' %}" class="btn">Proceder al Pago</a>
+  {% else %}
+  <p>Tu carrito está vacío.</p>
+  {% endif %}
+</section>
+{% endblock %}

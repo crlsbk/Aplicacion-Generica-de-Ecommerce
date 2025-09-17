@@ -1,0 +1,39 @@
+{% extends 'base.html' %} {% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formularios.css' %}" />
+{% endblock %} {% block titulo %}Checkout - MiTienda{% endblock %} {% block
+contenido %}
+<section class="checkout">
+  <h2>Checkout</h2>
+  <form action="{% url 'realizar_pedido' %}" method="post">
+    {% csrf_token %}
+    <fieldset>
+      <legend>Información de Envío</legend>
+      <label
+        >Nombre Completo:
+        <input type="text" name="nombre" required />
+      </label>
+      <label
+        >Dirección:
+        <input type="text" name="direccion" required />
+      </label>
+      <label
+        >Ciudad:
+        <input type="text" name="ciudad" required />
+      </label>
+      <label
+        >Código Postal:
+        <input type="text" name="codigo_postal" required />
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Método de Pago</legend>
+      <label>
+        <input type="radio" name="pago" value="tarjeta" required /> Tarjeta de
+        Crédito/Débito
+      </label>
+      <label> <input type="radio" name="pago" value="paypal" /> PayPal </label>
+    </fieldset>
+    <button type="submit" class="btn">Realizar Pedido</button>
+  </form>
+</section>
+{% endblock %}
